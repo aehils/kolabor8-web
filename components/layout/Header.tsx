@@ -5,50 +5,12 @@ import Link from 'next/link';
 import { ChevronDown, User } from 'lucide-react';
 import { demoInstructor } from '@/lib/mock-data';
 
-type DropdownItem = {
+type ProfileMenuItem = {
   label: string;
   href: string;
 };
 
-type NavDropdown = {
-  label: string;
-  items: DropdownItem[];
-};
-
-const navigationDropdowns: NavDropdown[] = [
-  {
-    label: 'General',
-    items: [
-      { label: 'University Calendar', href: '/calendar' },
-      { label: 'Library Portal', href: '/library' },
-      { label: 'Campus Map', href: '/campus-map' },
-      { label: 'Contact Directory', href: '/directory' },
-      { label: 'IT Support', href: '/support' },
-    ],
-  },
-  {
-    label: 'Staff',
-    items: [
-      { label: 'My Modules', href: '/modules' },
-      { label: 'Grade Submissions', href: '/grades' },
-      { label: 'Office Hours', href: '/office-hours' },
-      { label: 'Department Resources', href: '/resources' },
-      { label: 'Faculty Handbook', href: '/handbook' },
-    ],
-  },
-  {
-    label: 'Student',
-    items: [
-      { label: 'Course Registration', href: '/registration' },
-      { label: 'View Results', href: '/results' },
-      { label: 'Fee Payment', href: '/fees' },
-      { label: 'Request Transcript', href: '/transcript' },
-      { label: 'Hostel Application', href: '/hostel' },
-    ],
-  },
-];
-
-const profileMenuItems: DropdownItem[] = [
+const profileMenuItems: ProfileMenuItem[] = [
   { label: 'View Profile', href: '/profile' },
   { label: 'Account Settings', href: '/settings' },
   { label: 'Notification Preferences', href: '/notifications' },
@@ -56,36 +18,6 @@ const profileMenuItems: DropdownItem[] = [
   { label: 'Sign Out', href: '/signout' },
 ];
 
-function Dropdown({ dropdown }: { dropdown: NavDropdown }) {
-  const [isOpen, setIsOpen] = useState(false);
-
-  return (
-    <div className="relative">
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        onBlur={() => setTimeout(() => setIsOpen(false), 200)}
-        className="flex items-center gap-1 px-4 py-2 text-white hover:bg-primary-light transition-colors"
-      >
-        {dropdown.label}
-        <ChevronDown className="w-4 h-4" />
-      </button>
-
-      {isOpen && (
-        <div className="absolute left-0 top-full mt-0 w-56 bg-surface border border-border rounded shadow-lg z-50">
-          {dropdown.items.map((item, index) => (
-            <Link
-              key={index}
-              href={item.href}
-              className="block px-4 py-2.5 text-sm text-text-primary hover:bg-background transition-colors"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
 
 function ProfileDropdown() {
   const [isOpen, setIsOpen] = useState(false);
@@ -95,22 +27,22 @@ function ProfileDropdown() {
       <button
         onClick={() => setIsOpen(!isOpen)}
         onBlur={() => setTimeout(() => setIsOpen(false), 200)}
-        className="flex items-center gap-2 px-4 py-2 text-white hover:bg-primary-light transition-colors rounded"
+        className="flex items-center gap-2 px-3 py-2 text-text-primary hover:bg-background transition-colors rounded-lg border border-transparent hover:border-border"
       >
-        <div className="w-8 h-8 rounded-full bg-accent flex items-center justify-center">
-          <User className="w-5 h-5 text-primary" />
+        <div className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center">
+          <User className="w-4 h-4 text-white" />
         </div>
-        <span className="font-medium">Dr. {demoInstructor.name.split(' ').pop()}</span>
-        <ChevronDown className="w-4 h-4" />
+        <span className="font-medium text-sm">Sarah</span>
+        <ChevronDown className="w-4 h-4 text-text-secondary" />
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 top-full mt-0 w-56 bg-surface border border-border rounded shadow-lg z-50">
+        <div className="absolute right-0 top-full mt-2 w-56 bg-surface border border-border rounded-lg shadow-lg z-50">
           {profileMenuItems.map((item, index) => (
             <Link
               key={index}
               href={item.href}
-              className="block px-4 py-2.5 text-sm text-text-primary hover:bg-background transition-colors"
+              className="block px-4 py-2.5 text-sm text-text-primary hover:bg-background transition-colors first:rounded-t-lg last:rounded-b-lg"
             >
               {item.label}
             </Link>
@@ -125,25 +57,47 @@ export default function Header() {
   return (
     <header className="fixed top-0 left-0 right-0 z-40">
       {/* Row 1: Institution Bar */}
-      <div className="h-14 bg-primary flex items-center justify-between px-6">
-        <Link href="/activity" className="flex items-center gap-3">
-          {/* Logo placeholder - replace with actual logo */}
-          <div className="w-8 h-8 bg-accent rounded-full flex items-center justify-center">
-            <span className="text-primary font-bold text-sm">D</span>
+      <div className="h-16 bg-white border-b border-border flex items-center justify-between px-6">
+        <Link href="/dashboard" className="flex items-center gap-3">
+          {/* Logo */}
+          <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+            <svg
+              className="w-6 h-6 text-white"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M12 14l9-5-9-5-9 5 9 5z"
+              />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"
+              />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"
+              />
+            </svg>
           </div>
-          <span className="text-white font-semibold text-lg">
-            Doura National College
-          </span>
+          <div className="flex flex-col">
+            <span className="text-text-primary font-bold text-lg leading-tight">
+              UniLearn
+            </span>
+            <span className="text-text-secondary text-xs leading-tight">
+              Learning Portal
+            </span>
+          </div>
         </Link>
 
         <ProfileDropdown />
-      </div>
-
-      {/* Row 2: Navigation Dropdowns */}
-      <div className="h-11 bg-primary-dark flex items-center px-6">
-        {navigationDropdowns.map((dropdown, index) => (
-          <Dropdown key={index} dropdown={dropdown} />
-        ))}
       </div>
     </header>
   );

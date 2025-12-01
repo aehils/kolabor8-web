@@ -3,13 +3,16 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
+  Home,
   BarChart3,
   BookOpen,
   FileText,
   Mail,
-  Calendar
+  Calendar,
+  GraduationCap
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useState } from 'react';
 
 type NavItem = {
   label: string;
@@ -19,17 +22,17 @@ type NavItem = {
 
 const primaryNavItems: NavItem[] = [
   {
-    label: 'Activity',
-    href: '/activity',
-    icon: <BarChart3 className="w-5 h-5" />,
+    label: 'Dashboard',
+    href: '/dashboard',
+    icon: <Home className="w-5 h-5" />,
   },
   {
-    label: 'My Modules',
+    label: 'Courses',
     href: '/modules',
     icon: <BookOpen className="w-5 h-5" />,
   },
   {
-    label: 'Assessments',
+    label: 'Assignments',
     href: '/assessments',
     icon: <FileText className="w-5 h-5" />,
   },
@@ -37,9 +40,9 @@ const primaryNavItems: NavItem[] = [
 
 const secondaryNavItems: NavItem[] = [
   {
-    label: 'Email',
-    href: '/email',
-    icon: <Mail className="w-5 h-5" />,
+    label: 'Grades',
+    href: '/grades',
+    icon: <GraduationCap className="w-5 h-5" />,
   },
   {
     label: 'Calendar',
@@ -50,9 +53,36 @@ const secondaryNavItems: NavItem[] = [
 
 export default function Sidebar({ contextCards }: { contextCards?: React.ReactNode }) {
   const pathname = usePathname();
+  const [activeRole, setActiveRole] = useState<'student' | 'instructor'>('student');
 
   return (
-    <aside className="fixed left-0 top-[100px] bottom-0 w-[260px] bg-background border-r border-border p-4 overflow-y-auto">
+    <aside className="fixed left-0 top-[64px] bottom-0 w-[260px] bg-background border-r border-border p-4 overflow-y-auto">
+      {/* Role Toggle */}
+      <div className="flex gap-1 p-1 bg-surface border border-border rounded-lg mb-4">
+        <button
+          onClick={() => setActiveRole('student')}
+          className={cn(
+            'flex-1 px-3 py-2 text-sm font-medium rounded transition-colors',
+            activeRole === 'student'
+              ? 'bg-primary text-white'
+              : 'text-text-secondary hover:text-text-primary'
+          )}
+        >
+          Student
+        </button>
+        <button
+          onClick={() => setActiveRole('instructor')}
+          className={cn(
+            'flex-1 px-3 py-2 text-sm font-medium rounded transition-colors',
+            activeRole === 'instructor'
+              ? 'bg-primary text-white'
+              : 'text-text-secondary hover:text-text-primary'
+          )}
+        >
+          Instructor
+        </button>
+      </div>
+
       {/* Primary Navigation Card */}
       <nav className="bg-surface border border-border rounded-md mb-4">
         {primaryNavItems.map((item, index) => {

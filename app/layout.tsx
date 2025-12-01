@@ -16,7 +16,7 @@ export default function RootLayout({
     <html lang="en">
       <body className="antialiased">
         <Header />
-        <div className="pt-[100px]">
+        <div className="pt-[64px]">
           {children}
         </div>
       </body>
