@@ -1,0 +1,4 @@
+Place the Doura National College logo image here.
+Recommended format: PNG or SVG
+Recommended size: 32px height (maintains aspect ratio)
+Filename: doura-logo.png or doura-logo.svg
